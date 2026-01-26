@@ -3,10 +3,11 @@ import request from '../axios';
 const path = import.meta.env.VITE_API_PATH;
 
 // 取得產品列表
-export function getProducts() {
+export function getProducts(params) {
   return request({
     url: `/api/${path}/admin/products`,
     method: 'get',
+    params,
   });
 }
 
@@ -33,5 +34,13 @@ export function editProduct(data) {
     url: `/api/${path}/admin/product/${data.id}`,
     method: 'put',
     data: {data},
+  });
+}
+
+export function uploadImage(data) {
+  return request({
+    url: `/api/${path}/admin/upload`,
+    method: 'post',
+    data,
   });
 }
